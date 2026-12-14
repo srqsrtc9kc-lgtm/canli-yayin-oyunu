@@ -20,6 +20,7 @@ YouTube Super Chat, YouTube hediyeleri ve üyelikler.
 | Yol | Ne işe yarar |
 |---|---|
 | `oyun/index.html` | Oyunun tamamı (tek dosya: HTML + çizim + kurallar + bağlantılar + test paneli) |
+| `oyun/ses/BENIOKU.md` | Spiker için isteğe bağlı mp3 dosyalarının adları ve cümleleri |
 | `kopru/kopru.js` | TikTok LIVE olaylarını okuyup oyuna `ws://localhost:8787` üzerinden yollayan Node.js köprüsü |
 | `kopru/BASLAT.bat` | Windows'ta köprüyü çift tıklayarak başlatır (ilk seferde `npm install` yapar) |
 | `docs/00-claude-proje-talimati.md` | Claude Projesi'nin “Talimatlar” alanına yapıştırılan kısa metin |
@@ -37,7 +38,8 @@ YouTube Super Chat, YouTube hediyeleri ve üyelikler.
 - İp konumu = tanh((B − A) / (400 + 0,25 × (A + B))). Takım seçmeden gelen güç geride kalan takıma gider.
 - Tur 3 dakika sürer. Berabere biterse 15 sn uzatma oynanır. İp bayrağı geçerse kaybeden takıma
   8 sn “SON ŞANS” verilir; geri dönemezse nakavt olur. Tur bitince kaybeden takım çamura sürüklenir.
-- Adres parametreleri: `obs=1`, `kaynak=demo|ssn|kopru|yok`, `oturum=`, `kopru=`, `sunucu=`, `sure=`, `ses=`, `fps=`.
+- Adres parametreleri: `obs=1`, `kaynak=demo|ssn|kopru|yok`, `oturum=`, `kopru=`, `sunucu=`, `sure=`, `ses=`, `fps=`,
+  `oto=1` (yapay zekâ spiker modu), `spiker=0|1`, `sesdosya=1` (`oyun/ses/*.mp3`).
 - Kısayollar: N (turu bitir), P (mola), R (turu baştan al), 1–8 (sıradaki eşleşme), S (ses), T (panel).
 - Yayıncı sohbetten komut verebilir: `!sonraki`, `!mola`, `!takim A B`, `!sure 120`.
 
@@ -57,6 +59,8 @@ YouTube Super Chat, YouTube hediyeleri ve üyelikler.
    Test olayları ekranda “TEST” rozetiyle görünür; bu rozeti kaldırma.
 3. **Yayında gerçek bir insan bulunur.** Oyun “insansız yayın” için tasarlanmaz.
    Yayıncı sesli ya da kameralı olarak sunucu olur.
+   Tek istisna YouTube denemesi olan `?oto=1` yapay zekâ spiker modu: ekranda “YAPAY ZEKÂ SPİKER” rozeti her zaman görünür,
+   bu rozet kaldırılmaz ve spiker yayıncıyı taklit etmez. TikTok'ta bu mod kullanılmaz.
 4. **Hediye dilenme yok.** Ekrandaki yazılar bilgi verir (“Hediye = büyük güç”). “Hediye at!” gibi baskı cümleleri kullanma.
 5. **Güvenli alanlar.** Önemli bilgiler 150–1250 px arasında kalır. Alt kısmı TikTok'un yorum alanı kapatır.
 6. **Zayıf bilgisayar.** OBS'de 30 FPS, gölge (shadowBlur) yok, sabit katmanlar bir kez çizilir, en fazla 300 parçacık.
@@ -85,4 +89,6 @@ YouTube Super Chat, YouTube hediyeleri ve üyelikler.
 - 14.12.2026: İlk oyun olarak “Halat Savaşı” seçildi: takım rekabeti, şans içermiyor, iki platformda da çalışıyor.
 - 14.12.2026: YouTube ve TikTok bağlantısı için önce Social Stream Ninja (ücretsiz, kod gerektirmiyor) kullanılacak.
   Yedek yol olarak kendi TikTok köprümüz var.
+- 14.12.2026: Eren yayında yokken de denemek istedi. YouTube'a özel, ekranda açıkça etiketli `?oto=1` yapay zekâ spiker modu eklendi.
+  Sadece açıklamaya yazmak yetmez; rozet ekranda kalır. TikTok'ta insansız yayın yapılmaz.
 - 14.12.2026: Tek büyük hediye turu anında bitirmesin diye nakavta 8 sn “son şans” eklendi. Amaç karşı takımın cevap vermesi.

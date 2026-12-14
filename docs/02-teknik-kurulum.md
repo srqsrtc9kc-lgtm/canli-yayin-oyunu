@@ -44,6 +44,9 @@ TikTok LIVE / YouTube Live (izleyiciler yorum, beğeni, hediye gönderir)
 | `sure` | 30–900 | Tur süresi (saniye) |
 | `ses` | `0` / `1` | Ses efektleri |
 | `fps` | 15–60 | Kare hızı. Zayıf bilgisayarda 30 |
+| `oto` | `1` | **Yapay zekâ spiker modu** (deneme, sadece YouTube). Aşağıdaki bölüme bak |
+| `spiker` | `0` / `1` | Sesli anonslar. `oto=1` ile kendiliğinden açılır |
+| `sesdosya` | `1` | Sabit anonslarda önce `oyun/ses/` klasöründeki mp3 dosyalarını çalar (`oyun/ses/BENIOKU.md`) |
 
 ## OBS ayarı (dikey yayın)
 1. Ayarlar → Video: Temel ve Çıkış çözünürlüğü **1080×1920**, FPS **30**.
@@ -92,6 +95,29 @@ Notlar:
 - TikTok-Live-Connector resmi bir TikTok API'si değildir. TikTok değişiklik yaparsa bozulabilir; çoğu zaman `npm update` düzeltir.
 - Ücretsiz kullanımda imzalama Euler Stream'in ücretsiz sınırlarıyla çalışır. İstersen `--anahtar` ile kendi anahtarını verebilirsin.
 - 14.12.2026'da gerçek bir canlı yayına bağlanıldı ve yorum ile beğeni doğru geldi. Hediye sayımı ilk kendi yayınında kontrol edilmeli.
+
+## Yapay zekâ spiker modu (`?oto=1`, deneme)
+Sen yayında yokken oyunun kendi kendine dönmesi için. **Sadece YouTube denemesi için öneriyoruz.**
+TikTok LIVE'da insansız yayın para kazanma kurallarına aykırı (`03` dosyası); orada bu modu kullanma.
+
+Ne yapar:
+- Turlar kendiliğinden döner, eşleşmeler listeden sırayla gelir. Tur başı hazırlık süresi 7 saniye olur.
+- Sol üstte her zaman **“YAPAY ZEKÂ SPİKER”** rozeti görünür (mola ve kazanan ekranı dahil). Kaldırılamaz.
+  İzleyici karşısında gerçek bir insan olmadığını ekranda görür; sadece açıklamaya yazmak yetmez.
+  Ekranda TEST rozeti de varsa sağ üste geçer.
+- Ücretsiz tarayıcı sesiyle (Türkçe) anons yapar: tur başı, “Çek!”, öne geçen takım, son 10 saniye, son şans, uzatma,
+  kazanan ve turun yıldızı, hediye ve Super Chat gönderene adıyla teşekkür. Her 4 turda bir kendini “yapay zekâ spiker” olarak tanıtır.
+  Uygunsuz ya da okunamayan kullanıcı adları yerine “bir izleyici” der. Hediye istemez.
+
+Adres: `...?obs=1&oto=1&kaynak=ssn&oturum=OTURUM` (deneme için `?oto=1&kaynak=demo`).
+
+Notlar:
+- Tarayıcı sesi Windows'ta yüklü Türkçe sesi kullanır (Ayarlar → Saat ve dil → Konuşma). Türkçe ses yoksa aksanlı okuyabilir.
+- OBS tarayıcı kaynağı bu sesi yayına göndermeyebilir. Ses gelmezse OBS'de **Masaüstü sesi**ni yayına ekle
+  ya da oyunu Chrome penceresinde açıp **Pencere yakalama** kullan. Normal Chrome'da sesin başlaması için sayfaya bir kez tıkla ya da S'ye bas.
+- Kendi kaydın ya da klonlanmış sesin için `oyun/ses/BENIOKU.md` dosyasına bak.
+- YouTube'da yayın oluştururken **“Değiştirilmiş ya da yapay içerik”** sorusuna “Evet” de (klonlanmış ses kullanıyorsan zorunlu)
+  ve açıklamaya “Bu yayını yapay zekâ spiker sunuyor” yaz.
 
 ## Sorun giderme
 | Belirti | Çözüm |

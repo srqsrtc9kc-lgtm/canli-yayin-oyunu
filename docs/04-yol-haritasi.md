@@ -25,6 +25,13 @@ Takıldığında Claude'a “yol haritasında şu maddedeyim” diye yaz.
 - [ ] Her yayından 2–3 klip çıkar (en iyi anlar: çamura düşüş, son saniye dönüşü, son şans) ve Shorts, TikTok, Reels'e yükle
 - [ ] TikTok hesabında 1.000 takipçi hedefi
 
+### Deneme: YouTube'da yapay zekâ spiker modu (`?oto=1`)
+- [ ] Oyunu `?oto=1&kaynak=demo` ile aç, sesi aç (S), anonsları dinle
+- [ ] Windows'ta Türkçe konuşma sesi yüklü mü kontrol et
+- [ ] YouTube'da liste dışı bir deneme yayını: “değiştirilmiş ya da yapay içerik” beyanını işaretle, açıklamaya “Bu yayını yapay zekâ spiker sunuyor” yaz
+- [ ] Sesin yayına gittiğini kontrol et (gerekirse OBS'de Masaüstü sesi)
+- Not: Bu mod TikTok'ta kullanılmaz. TikTok'ta sen varken canlı yayın, sen yokken klip.
+
 ## Aşama 3: TikTok LIVE
 - [ ] 1.000 takipçi tamam
 - [ ] Telefondan 25 dakikadan uzun bir LIVE yap (LIVE Studio şartı)

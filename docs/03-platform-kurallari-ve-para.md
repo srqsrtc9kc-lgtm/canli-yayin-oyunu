@@ -41,6 +41,10 @@
   Ayrıca 18 yaş, desteklenen bir ülke ve Commerce Product Module'ün kabul edilmesi gerekir.
   Gelirin yaklaşık %70'i içerik üreticisine kalır.
 - **Reklam geliri** ayrıca 1.000 abone ister: ya son 365 günde 4.000 saat uzun video izlenmesi ya da son 90 günde 10 milyon Shorts izlenmesi.
+- **Yapay zekâ içerik beyanı:** Gerçekçi görünen ya da duyulan yapay içerik (örneğin gerçek bir kişinin klonlanmış sesi) için
+  YouTube Studio'da “değiştirilmiş ya da yapay içerik” beyanı gerekir. Bu projede ayrıca ekranda “YAPAY ZEKÂ SPİKER” rozeti zorunlu.
+- **İnsansız (otomatik) yayın:** YouTube'da otomatik oyun yayını mümkün, ama tekrar eden ve kalitesiz içerik para kazanmaya uygun sayılmayabilir.
+  Bu yüzden `?oto=1` modunu bir **deneme** olarak görüyoruz. TikTok'ta kullanmıyoruz (yukarıdaki “Düşük kalite” maddesi).
 - **Müzik:** Telifli müzik çalma. Oyunun sesleri kodla üretiliyor, bu yüzden güvenli.
 
 ## Para nasıl akar?
@@ -66,5 +70,6 @@
 - YouTube dikey yayın: youtube.com/creators/create/live/
 - YouTube para kazanma eşikleri: support.google.com/youtube/answer/72857 · Super Chat: support.google.com/youtube/answer/9277801 · %70 payı: vidiq.com/blog/post/youtube-super-chat-guide/
 - Bilgisayardan yayında abone şartı olmaması: blog.livereacting.com/enable-youtube-live-streaming/
+- YouTube yapay içerik beyanı: support.google.com/youtube/answer/14328491
 - TikTok-Live-Connector: github.com/zerodytrash/TikTok-Live-Connector · Social Stream Ninja API: socialstream.ninja/api
 - Vergi istisnası: alomaliye.com (20/B rehberleri, 2026) · kobitime.com/2026-sosyal-medya-ve-yazilim-vergi-istisnasi-rehberi/
