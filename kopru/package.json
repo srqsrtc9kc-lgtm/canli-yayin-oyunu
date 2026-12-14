@@ -1,0 +1,19 @@
+{
+  "name": "canli-yayin-koprusu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TikTok LIVE olaylarını Halat Savaşı oyununa aktaran yerel köprü",
+  "type": "module",
+  "main": "kopru.js",
+  "scripts": {
+    "start": "node kopru.js",
+    "test-modu": "node kopru.js --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "tiktok-live-connector": "^2.6.0",
+    "ws": "^8.18.0"
+  }
+}
