@@ -128,5 +128,6 @@ Notlar:
 | Social Stream rozeti hiç çıkmıyor | İki seçeneğin açık olduğunu ve oturum kimliğinin doğru olduğunu kontrol et |
 | Hediyeler gelmiyor (Yol A) | TikTok sayfasında oturum açık mı? Gerekirse Yol B'yi dene |
 | Oyun takılıyor | `fps=30` kullan, OBS'de donanım kodlayıcı seç, diğer programları kapat |
+| Telefonda ses yok | Üstteki “Sesi açmak için dokun” düğmesine bas. iPhone'da yandaki sessiz mod düğmesini kapat, sesi aç. Türkçe ses yoksa: Ayarlar → Erişilebilirlik → Seslendirilen İçerik → Sesler → Türkçe |
 | Ses yok | OBS tarayıcı kaynağında “Sesi OBS ile kontrol et” işaretli mi? Adreste `ses=1` var mı? |
 | Ekranda “TEST” rozeti var | `kaynak=demo` açık ya da köprü test modunda. Gerçek yayında kapat |

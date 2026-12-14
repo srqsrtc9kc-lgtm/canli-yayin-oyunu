@@ -25,7 +25,10 @@ button,select,input{font:inherit;color:inherit}
 body.obs #duzen{padding:0;gap:0}
 body.obs #c{border-radius:0;box-shadow:none}
 body.obs #panel,#panel.gizli{display:none}
+#sesKilit{white-space:nowrap;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:5;min-height:48px;padding:10px 20px;border:0;border-radius:24px;background:#111827;color:#fff;font-weight:800;font-size:17px;box-shadow:0 6px 20px rgb(0 0 0/.3);cursor:pointer}
+#sesKilit[hidden],body.obs #sesKilit{display:none}
 </style>
+<button id="sesKilit" hidden>🔊 Sesi açmak için dokun</button>
 <div id="duzen">
 <canvas id="c" width="1080" height="1920" aria-label="Halat Savaşı oyun alanı"></canvas>
 <style>
@@ -343,14 +346,35 @@ function camurSicrat(px) { for (let i = 0; i < 12; i++) D.parca.push({ tip: 'cam
 const SES = { c: null, ana: null, acik: false, son: {}, buf: null };
 function sesAc() {
   try {
-    if (!SES.c) { SES.c = new (window.AudioContext || window.webkitAudioContext)(); SES.ana = SES.c.createGain(); SES.ana.gain.value = 0.3; SES.ana.connect(SES.c.destination); }
+    if (!SES.c) { SES.c = new (window.AudioContext || window.webkitAudioContext)(); SES.ana = SES.c.createGain(); SES.ana.gain.value = 0.3; SES.ana.connect(SES.c.destination); SES.c.onstatechange = sesBtn; }
     if (SES.c.resume) SES.c.resume();
     SES.acik = true;
   } catch (err) { SES.acik = false; }
   sesBtn();
 }
-function sesDegis() { if (SES.acik) { SES.acik = false; spikerSus(); sesBtn(); } else sesAc(); }
-function sesBtn() { const b = document.getElementById('sesBtn'); if (b) b.textContent = SES.acik ? 'Sesi kapat' : 'Sesi aç'; }
+function sesCalisiyor() { return SES.acik && SES.c && SES.c.state === 'running'; }
+function sesDegis() { if (sesCalisiyor()) { SES.acik = false; spikerSus(); sesBtn(); } else sesKilidiAc(); }
+function sesBtn() {
+  const b = document.getElementById('sesBtn'); if (b) b.textContent = sesCalisiyor() ? 'Sesi kapat' : 'Sesi aç';
+  const k = document.getElementById('sesKilit'); if (k) k.hidden = !SES.acik || (sesCalisiyor() && (!AYAR.spiker || SPK.acildi));
+}
+// Telefonlar (özellikle iPhone) sesi ve konuşmayı ancak bir dokunuştan sonra açar.
+// İlk dokunuşta: ses motorunu başlat, iPhone'da sessiz mod düğmesine takılmasın diye "playback" iste,
+// konuşmayı dokunuşun içinde bir kez başlat ("Ses açık.") ki sonraki anonslar da çalabilsin.
+function sesKilidiAc() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (err) {}
+  sesAc();
+  ton(660, 0.08, 'sine', 0.05);
+  if (AYAR.spiker && 'speechSynthesis' in window) {
+    SPK.acildi = true;
+    SPK.kuyruk = []; SPK.konusuyor = false; clearTimeout(SPK.bekci);
+    try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (err) {}
+    try { speechSynthesis.resume(); } catch (err) {}
+    anons('Ses açık. Ben bu yayının yapay zekâ spikeriyim.', { oncelik: 2 });
+    if (D.durum !== 'bitis') anons(`${okunur(D.takim[0].ad)} ve ${okunur(D.takim[1].ad)} karşı karşıya. Takımını seçmek için yoruma bir ya da iki yaz.`, { oncelik: 2 });
+  }
+  setTimeout(sesBtn, 300);
+}
 function sinir(ad, ms) { const n = performance.now(); if (n - (SES.son[ad] || 0) < ms) return false; SES.son[ad] = n; return true; }
 function ton(f, s, tip, h, gec = 0, kay = 0) {
   if (!SES.acik || !SES.c) return;
@@ -386,7 +410,7 @@ const ses = {
 /* ------------------------------ YAPAY ZEKÂ SPİKER (sesli anonslar) ------------------------------ */
 // Ücretsiz tarayıcı sesiyle (speechSynthesis, tr-TR) konuşur. ?sesdosya=1 ile sabit cümlelerde önce
 // oyun/ses/ klasöründeki mp3 dosyaları denenir (dosya adları: oyun/ses/BENIOKU.md). Hediye istemez, sadece bilgi verir ve teşekkür eder.
-const SPK = { kuyruk: [], konusuyor: false, bekci: 0, son: {}, lider: -1, sonBilgi: 0, yok: {} };
+const SPK = { acildi: false, kuyruk: [], konusuyor: false, bekci: 0, son: {}, lider: -1, sonBilgi: 0, yok: {} };
 const YASAKLI = ['amk', 'aq', 'sik', 'orospu', 'piç', 'yarra', 'göt', 'ananı', 'anani', 'pezevenk', 'ibne', 'gavat', 'kahpe', 'yavşak'];
 function okunur(s) { s = kucuk(s); return s.charAt(0).toLocaleUpperCase('tr-TR') + s.slice(1); }
 function okunurAd(ad, yedek = 'bir izleyici') {
@@ -424,6 +448,7 @@ function spikerSur() {
   }
   konus(a.metin, son);
 }
+if ('speechSynthesis' in window) { try { speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged', () => speechSynthesis.getVoices()); } catch (err) {} }
 function konus(metin, son) {
   if (!('speechSynthesis' in window)) return son();
   try {
@@ -1079,6 +1104,8 @@ function panelKur() {
     if (k === 'ses') return sesDegis();
   });
 }
+document.getElementById('sesKilit').addEventListener('click', sesKilidiAc);
+cv.addEventListener('pointerdown', () => { if (!sesCalisiyor() || (AYAR.spiker && !SPK.acildi)) sesKilidiAc(); });
 addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,select,textarea')) return;
   const k = e.key.toLowerCase();
