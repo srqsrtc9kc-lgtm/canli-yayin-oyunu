@@ -1,8 +1,8 @@
 # Proje: Canlı Yayın Oyunu: “Halat Savaşı”
 
 Bu dosya, bu projede çalışan Claude için talimattır. Her oturumun başında oku.
-Claude uygulamasında Proje kullanılıyorsa bu dosyanın içeriği “Talimatlar” alanına yapıştırılır.
-`docs/` klasöründeki dosyalar ise “Proje bilgisi” olarak eklenir.
+Claude uygulamasındaki “Canlı Yayın Oyunu” projesinde kısa talimat metni `docs/00-claude-proje-talimati.md` içindedir.
+Bu dosya ve `docs/` klasörü proje bilgisine GitHub'dan eklenir; repo değişince proje bilgisinde “Sync now” yapılır.
 
 ## Amaç
 TikTok LIVE ve YouTube Live'da yayınlanan, izleyicilerin yorum, beğeni, hediye ve Super Chat ile
@@ -22,6 +22,7 @@ YouTube Super Chat, YouTube hediyeleri ve üyelikler.
 | `oyun/index.html` | Oyunun tamamı (tek dosya: HTML + çizim + kurallar + bağlantılar + test paneli) |
 | `kopru/kopru.js` | TikTok LIVE olaylarını okuyup oyuna `ws://localhost:8787` üzerinden yollayan Node.js köprüsü |
 | `kopru/BASLAT.bat` | Windows'ta köprüyü çift tıklayarak başlatır (ilk seferde `npm install` yapar) |
+| `docs/00-claude-proje-talimati.md` | Claude Projesi'nin “Talimatlar” alanına yapıştırılan kısa metin |
 | `docs/01-oyun-tasarimi.md` | Kurallar, puanlar, ekran düzeni, sunucu konuşma kartı |
 | `docs/02-teknik-kurulum.md` | OBS, Social Stream Ninja, köprü, adres parametreleri, sorun giderme |
 | `docs/03-platform-kurallari-ve-para.md` | TikTok/YouTube şartları, yasaklar, para ve vergi notları (kaynaklı) |
@@ -75,6 +76,7 @@ YouTube Super Chat, YouTube hediyeleri ve üyelikler.
 
 ## Durum ve sıradaki iş
 - Depo: https://github.com/srqsrtc9kc-lgtm/canli-yayin-oyunu (herkese açık, dal: `main`).
+- Oyunun adresi (GitHub Pages, `main` dalından yayınlanır): https://srqsrtc9kc-lgtm.github.io/canli-yayin-oyunu/oyun/
 - Bitti: oyun prototipi, test paneli, Social Stream Ninja dönüştürücüsü, TikTok köprüsü (canlı yayında yorum ve beğeni doğrulandı).
 - Doğrulanmadı: hediye sayımı gerçek yayında henüz görülmedi. İlk canlı testte kontrol et.
 - Sıradaki: `docs/04-yol-haritasi.md` içindeki ilk işaretlenmemiş madde.

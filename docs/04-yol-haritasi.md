@@ -12,7 +12,8 @@ Takıldığında Claude'a “yol haritasında şu maddedeyim” diye yaz.
 
 ## Aşama 1: Kurulum (1. hafta)
 - [x] GitHub'da `canli-yayin-oyunu` reposu açılsın ve dosyalar yüklensin
-- [ ] GitHub Pages açılsın, oyunun https adresi çıksın
+- [x] GitHub Pages açılsın, oyunun https adresi çıksın: https://srqsrtc9kc-lgtm.github.io/canli-yayin-oyunu/oyun/
+- [ ] Claude'da “Canlı Yayın Oyunu” projesi kurulsun: talimat metni (`docs/00-claude-proje-talimati.md`) + GitHub'dan proje bilgisi
 - [ ] Bilgisayara OBS kur. 1080×1920 ve 30 FPS ayarla, oyunu Tarayıcı kaynağı olarak ekle (`?obs=1&kaynak=demo` ile görünümü kontrol et)
 - [ ] YouTube'da canlı yayını etkinleştir (telefon doğrulaması + 24 saat bekleme)
 - [ ] Social Stream Ninja'yı kur ve oturum kimliğini al
